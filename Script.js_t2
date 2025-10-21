@@ -1,0 +1,33 @@
+Script.js
+
+const taskInput = document.getElementById('task-input');
+const addBtn = document.getElementById('add-btn');
+const taskList = document.getElementById('task-list');
+
+addBtn.addEventListener('click', addTask);
+
+function addTask() {
+    const taskText = taskInput.value.trim();
+    if (taskText !== '') {
+        const task = document.createElement('li');
+        task.classList.add('task');
+        task.innerHTML = `
+            <span>${taskText}</span>
+            <button class="remove-btn">Remove</button>
+        `;
+        taskList.appendChild(task);
+        taskInput.value = '';
+
+        // Add event listener to mark task complete
+        task.addEventListener('click', () => {
+            task.classList.toggle('completed');
+        });
+
+        // Add event listener to remove task
+        const removeBtn = task.querySelector('.remove-btn');
+        removeBtn.addEventListener('click', () => {
+            taskList.removeChild(task);
+        });
+    }
+}
+
